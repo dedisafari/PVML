@@ -1,6 +1,6 @@
 {
- "name": "DSY · Ketentuan PVML",
- "short_name": "DSY PVML",
+ "name": "Ketentuan PVML",
+ "short_name": "PVML",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
