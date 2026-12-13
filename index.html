@@ -8,11 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Ketentuan PVML">
+<meta name="apple-mobile-web-app-title" content="DSY PVML">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<title>Ketentuan PVML</title>
+<title>DSY PVML</title>
 <style>
 :root{--navy:#6d1a24;--navy2:#8b2232;--bg:#f7f3f2;--card:#fff;--line:#e6dcda;--muted:#6b7280;--txt:#1f2933;--red:#b42318;--redbg:#fdecea;--green:#126b3a;--greenbg:#e7f5ec;--amber:#8a5a00;--amberbg:#fff4dc;--hl:#ffe58a}
 *{box-sizing:border-box}
@@ -126,6 +126,11 @@ th{background:#f1eee9}
 .hero .eyebrow{color:#f0c9cd}
 #q{border-color:#d9d3ca}
 footer{border-top-color:#e6e1da}
+.brandline{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8b1e2b;font-weight:600;margin-bottom:1px}
+.hero .tagline{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;color:#fff;opacity:.92;margin:-2px 0 6px}
+footer .ftag{font-style:italic;text-align:center}
+.aboutDsy{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+@media (max-width:700px){.brandline{font-size:9.5px;letter-spacing:.12em}}
 
 /* PWA / layar sentuh */
 html{-webkit-text-size-adjust:100%}
@@ -164,6 +169,7 @@ input[type=text],select{font-size:16px}
 <header>
   <div class="brandmark">DSY</div>
   <div>
+    <div class="brandline">Digital Supervisory Library</div>
     <h1>Ketentuan PVML <span class="vpill pub">Versi Publik</span></h1>
     <div class="sub" id="hdrsub">Memuat data…</div>
   </div>
@@ -181,7 +187,7 @@ input[type=text],select{font-size:16px}
   <!-- CARI -->
   <section id="v-cari">
     <div class="hero" id="hero">
-      <div class="txt"><h2>Pencarian Ketentuan PVML</h2>
+      <div class="txt"><div class="tagline">Your gateway to supervisory regulations</div><h2>Pencarian Ketentuan PVML</h2>
         <div class="lead">Telusuri pasal demi pasal ketentuan Lembaga Pembiayaan, PMV, LKM, Pergadaian, LPBBTI, dan LJK lainnya — bisa dipakai tanpa internet.</div>
         <div class="vnote" id="vnote"><b>Versi publik:</b> hanya memuat POJK, SEOJK, dan PADK. Ketentuan internal OJK (PDK, SEDK, PADK Internal) hanya tersedia di versi PC.</div>
         <div class="stats"><div><b id="stDoc">–</b>ketentuan</div><div><b id="stPas">–</b>pasal &amp; bagian</div><div><b id="stUpl">–</b>unggahan</div></div></div></div>
@@ -259,6 +265,7 @@ input[type=text],select{font-size:16px}
     <div class="card small">
       <b>Tentang data bawaan</b>
       <div id="aboutData" style="margin-top:6px"></div>
+      <div class="aboutDsy"><b>DSY</b> · Digital Supervisory Library &mdash; <i>Your gateway to supervisory regulations.</i> Dikembangkan oleh Dedi Safari Yapudin, Kantor OJK Provinsi Jawa Tengah.</div>
     </div>
   </section>
 </main>
@@ -277,9 +284,9 @@ input[type=text],select{font-size:16px}
   <div class="row" style="margin-top:12px"><button class="btn pri" id="cGo">Salin &amp; buka Claude</button><button class="btn" id="cCopy">Salin saja</button><span id="cMsg" class="small"></span></div>
 </div></div>
 
-<footer><span>Sumber data: Database Repositori Peraturan DPUV</span><span>Untuk keperluan internal · rujuk dokumen resmi</span></footer>
+<footer><span>Sumber data: Database Repositori Peraturan DPUV</span><span class="ftag">Your gateway to supervisory regulations</span><span>Untuk keperluan internal · rujuk dokumen resmi</span></footer>
 <script src="data/ketentuan.js"></script>
-<script>window.KB_UPDATE=null;window.APP_VER="2026.12.12-pvml-7e27da";</script>
+<script>window.KB_UPDATE=null;window.APP_VER="2026.12.12-pvml-9e06ec";</script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
 <script src="lib/mammoth.browser.min.js"></script>
@@ -334,9 +341,10 @@ function rebuild(){
   UPL.sort((a,b)=>(a.added||0)-(b.added||0)).forEach(u=>{
     const di=DOCS.length;
     const ket=[]; if(u.cabut&&u.cabut.length)ket.push("Mencabut "+u.cabut.join(", ")); if(u.ubah&&u.ubah.length)ket.push("Mengubah "+u.ubah.join(", "));
-    DOCS.push({j:u.j,n:u.n,t:u.t,ju:u.ju,st:u.st,ket:ket.join("; "),k:u.k||[],src:u.src==="sikepo"?"sikepo":"upl",uid:u.id,np:u.np||0,pdf:u.pdf||null});
+    DOCS.push({j:u.j,n:u.n,t:u.t,ju:u.ju,st:u.st,ket:ket.join("; "),k:u.k||[],src:u.src==="sikepo"?"sikepo":"upl",uid:u.id,np:u.np||0,pdf:u.pdf||null,gd:u.gd||null});
     (u.ubah||[]).forEach(no=>{const d=byNo[normNo(no)];if(d){d.ket=(d.ket?d.ket+"; ":"")+`Diubah oleh ${u.j} ${u.n}`;}});
     (u.chunks||[]).forEach(c=>CHUNKS.push([di,c[0],c[1],c[2],c[3]||""]));
+    (u.sebagian||[]).forEach(x=>{const d=byNo[normNo(x.no)];if(d){d.ket=(d.ket?d.ket+"; ":"")+`Dicabut sebagian oleh ${u.j} ${u.n}${x.ket?": "+x.ket:""}`;}});
     (u.cabut||[]).forEach(no=>{const d=byNo[normNo(no)];if(d){d.st="Dicabut";d.ket=(d.ket?d.ket+"; ":"")+`Dicabut oleh ${u.j} ${u.n}${u.src==="sikepo"?"":" (unggahan)"}`;}});
   });
   DOCS.forEach(d=>{d.title=norm(d.j+" "+d.n+" "+d.ju);d.bpr=(d.ind==="Lintas PVML"?2.5:/^(Perusahaan Pembiayaan|Pergadaian|Lembaga Keuangan Mikro|Perusahaan Modal Ventura|LPBBTI)/.test(d.ind||"")?1.5:0)+((+(String(d.t).match(/(20\d\d)/)||[0,0])[1])>=2024?1.5:0);});
@@ -416,7 +424,7 @@ function hl(text,terms){
   const re=new RegExp("("+ts.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")).join("|")+")","gi");
   return h.replace(re,"<mark>$1</mark>");
 }
-function badge(d){return `<span class="badge b-jenis">${esc(d.j)}</span> `+(d.st==="Dicabut"?'<span class="badge b-dicabut">Tidak berlaku</span>':'<span class="badge b-berlaku">Berlaku</span>')+(d.int?' <span class="badge b-int">Internal</span>':"")+(d.src==="upl"?' <span class="badge b-unggah">Unggahan</span>':"")+(d.src==="sikepo"?' <span class="badge b-unggah">Baru dari SIKEPO</span>':"");}
+function badge(d){return `<span class="badge b-jenis">${esc(d.j)}</span> `+(d.st==="Dicabut"?'<span class="badge b-dicabut">Tidak berlaku</span>':'<span class="badge b-berlaku">Berlaku</span>')+(d.int?' <span class="badge b-int">Internal</span>':"")+(d.src==="upl"?' <span class="badge b-unggah">Unggahan</span>':"")+(d.src==="sikepo"?' <span class="badge b-unggah">Baru dari Drive</span>':"");}
 const PER=30;
 function renderHits(page){
   const hits=window._hits||[]; const el=$("#results");
@@ -526,6 +534,7 @@ async function doUpload(){
     const u={id:"u"+Date.now(),added:Date.now(),j:$("#uJenis").value,n:$("#uNomor").value.trim(),t:tglFromISO($("#uTgl").value)||"-",ju:$("#uJudul").value.trim(),st:$("#uStatus").value,
       cabut:$("#uCabut").value.split(",").map(s=>s.trim()).filter(Boolean),k:[...$("#uBidang").selectedOptions].map(o=>o.value),np:pages.length,chunks,
       fileName:f.name,fileType:f.type||"application/octet-stream",file:await f.arrayBuffer()};
+    try{const info=infoDariTeks(pages,u.n); u.sebagian=info.sebagian.filter(x=>!u.cabut.includes(x.no)); if(!u.ubah||!u.ubah.length) u.ubah=info.ubah;}catch(e){}
     await DB.put(u); UPL.push(u); setProg(96); await saveToFolder(); rebuild(); setProg(null);
     msg.style.color="var(--green)"; msg.textContent=`Tersimpan: ${chunks.length} pasal/bagian dari ${pages.length} halaman.`;
     ["#uFile","#uNomor","#uJudul","#uCabut","#uTgl"].forEach(s=>$(s).value="");
@@ -589,31 +598,123 @@ async function loadFromFolder(interactive){
   }catch(e){ console.warn(e); return false; }
 }
 
-/* ---------- pembaruan dari SIKEPO ---------- */
+/* ---------- baca judul, tanggal, dan pencabutan dari isi ketentuan ---------- */
+function infoDariTeks(pages, selfNo){
+  const t=pages.join(" ").replace(/\s+/g," ");
+  const cap=s=>s.toLowerCase().replace(/(^|[\s(/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Dan|Atau|Bagi|Di|Ke|Dari|Yang|Untuk|Dalam|Atas|Tentang|Pada|Serta|Oleh)\b/g,w=>w.toLowerCase()).replace(/\b(Ojk|Pojk|Seojk|Bpr|Lkm|Pmv|Ppi|Lpei|Lpbbti|Apu|Ppt|Pt|Ri)\b/g,w=>w.toUpperCase());
+  let ju="", tg="";
+  const mj=t.slice(0,6000).match(/\bTENTANG\s+(.{5,500}?)\s+(?:DENGAN RAHMAT|Sehubungan dengan|Menimbang|Dalam rangka|Yth\.|Latar Belakang)/);
+  if(mj) ju=mj[1].trim(); if(ju && ju===ju.toUpperCase()) ju=cap(ju);
+  const mt=t.match(/Ditetapkan di \S+ pada tanggal (\d{1,2} \S+ \d{4})/i); if(mt) tg=mt[1];
+  const REF=/(Peraturan Otoritas Jasa Keuangan|Surat Edaran Otoritas Jasa Keuangan|Peraturan Anggota Dewan Komisioner(?: Internal)?(?: Otoritas Jasa Keuangan)?|Peraturan Dewan Komisioner(?: Otoritas Jasa Keuangan)?|Surat Edaran Dewan Komisioner(?: Otoritas Jasa Keuangan)?|Peraturan Bank Indonesia|Surat Edaran Bank Indonesia|POJK|SEOJK|PADK|SEDK|PDK|PBI)(?: Republik Indonesia)?\s+(?:Nomor|No\.)\s*(\d+\s*\/\s*[A-Za-z.]+\d*(?:\s*\/\s*[A-Za-z.]+\d*)?\s*\/\s*\d{4}|\d+\s+Tahun\s+\d{4})/g;
+  const JN={"Peraturan Otoritas Jasa Keuangan":"POJK","Surat Edaran Otoritas Jasa Keuangan":"SEOJK"};
+  const nb=(typ,num)=>{num=num.replace(/\s*\/\s*/g,"/").replace(/\s+/g," ").trim(); if(/Tahun/.test(num)){const j=JN[typ]||(/^(POJK|SEOJK|PADK|SEDK|PDK)$/.test(typ)?typ:(/Anggota Dewan Komisioner Internal/.test(typ)?"PADK Internal":/Anggota Dewan/.test(typ)?"PADK":/Surat Edaran Dewan/.test(typ)?"SEDK":/Peraturan Dewan/.test(typ)?"PDK":typ)); return j+" "+num;} return num;};
+  const self=(selfNo||"").replace(/\s+/g," ").toLowerCase();
+  const cabut=new Set(), seb=new Map();
+  const KW=/dicabut dan dinyatakan tidak berlaku|dinyatakan dicabut|dinyatakan tidak berlaku|dicabut\b/g; let m;
+  const done=new Set();
+  while((m=KW.exec(t))){
+    let st=-1; for(const a of ["Pada saat","Dengan berlakunya","Dengan ditetapkannya","Dengan diberlakukannya"]){const i=t.lastIndexOf(a,m.index); if(i>st) st=i;}
+    if(st<0||m.index-st>6000) st=Math.max(0,m.index-1500);
+    if(done.has(st+":"+m.index)) continue; done.add(st+":"+m.index);
+    let seg=t.slice(st,m.index+m[0].length);
+    const tb=seg.lastIndexOf("tetap berlaku"); if(tb>=0) seg=seg.slice(tb);
+    const after=t.slice(m.index+m[0].length,m.index+m[0].length+140);
+    const scoped=/^\s*(bagi|terhadap|untuk)\b/.test(after);
+    const items=seg.split(/;\s*(?:dan\s+)?|\s(?=[a-h]\.\s+(?:Peraturan|Surat|Pasal|ketentuan|Ketentuan|Romawi|POJK|SEOJK|Bab|BAB|Lampiran))|\s(?=\d{1,2}\.\s+(?:Peraturan|Surat|Pasal|ketentuan|Ketentuan|Romawi|POJK|SEOJK|Bab|BAB|Lampiran))/);
+    for(const it of items){
+      const refs=[...it.matchAll(REF)]; if(!refs.length) continue;
+      const pre=it.slice(0,refs[0].index);
+      if(/ketentuan pelaksana/i.test(pre)) continue;
+      const part=scoped||/Pasal|ayat|huruf|angka|Romawi|\bBAB\b|\bBab\b|Lampiran|ketentuan mengenai|[Bb]agian|ketentuan dalam/.test(pre);
+      const di=pre.search(/Pasal|[Kk]etentuan|Romawi|\bBab\b|\bBAB\b|Lampiran|[Bb]agian/);
+      const desc=part?((di>=0?pre.slice(di):"").replace(/[\s,]+$/,"").slice(0,160)+(scoped?" (berlaku terbatas: "+after.trim().replace(/\s+\S*$/,"")+"…)":"")):"";
+      if(part && /dihapus|disisipkan|sehingga berbunyi|diubah sehingga/.test(pre)) continue;
+      refs.forEach((r,k)=>{
+        const no=nb(r[1],r[2]); if(no.toLowerCase()===self||no.toLowerCase().endsWith(" "+self)) return;
+        if(k>0){const mid=it.slice(refs[k-1].index+refs[k-1][0].length,r.index); if(!/sebagaimana telah (?:beberapa kali )?diubah/.test(mid) || /tentang Perubahan[^,;]*$/i.test(mid.slice(-120))) return;}
+        if(part){ if(k===0) seb.set(no,desc); } else cabut.add(no);
+      });
+    }
+  }
+  const ubah=[]; const mu=ju.match(/^Perubahan.*?atas (?:Peraturan Otoritas Jasa Keuangan|Surat Edaran Otoritas Jasa Keuangan|POJK|SEOJK|Peraturan|Surat Edaran)[^0-9]*Nomor\s*(\S+(?:\s+Tahun\s+\d{4})?)/i); if(mu) ubah.push(mu[1].replace(/[,.]$/,""));
+  for(const c of cabut) seb.delete(c);
+  return {ju,t:tg,cabut:[...cabut],sebagian:[...seb].map(([no,ket])=>({no,ket})),ubah};
+}
+
+function namaKeNomor(fn){const b=fn.replace(/\.[^.]+$/,"");const m=b.match(/^(PADK Internal|POJK|SEOJK|PADK|PDK|SEDK)\s+(.+)$/);if(!m)return null;let n=m[2].trim();if(!/Tahun/.test(n))n=n.replace(/-/g,"/");return {j:m[1],n};}
+function initAutoIsi(){const fi=$("#uFile");if(!fi)return;fi.addEventListener("change",async()=>{const f=fi.files[0];if(!f)return;const msg=$("#uMsg");
+  try{const nn=namaKeNomor(f.name);if(nn){if(!$("#uNomor").value.trim())$("#uNomor").value=nn.n;const o=[...$("#uJenis").options].find(o=>o.value===nn.j||o.text===nn.j);if(o)$("#uJenis").value=o.value;}
+   msg.style.color="";msg.textContent="Membaca isi untuk mengisi otomatis…";const {pages}=await extractText(f);const info=infoDariTeks(pages,$("#uNomor").value.trim());
+   if(!$("#uJudul").value.trim()&&info.ju)$("#uJudul").value=info.ju;
+   if(!$("#uCabut").value.trim()&&info.cabut.length)$("#uCabut").value=info.cabut.join(", ");
+   msg.textContent="Terisi otomatis dari isi ketentuan"+(info.cabut.length?` (mencabut: ${info.cabut.join(", ")})`:"")+(info.sebagian.length?`; mencabut sebagian: ${info.sebagian.map(x=>x.no).join(", ")}`:"")+". Periksa sebelum menyimpan.";
+  }catch(e){msg.textContent="";}});}
+
+/* ---------- siapkan data versi iPad ---------- */
+function swText(ver){return `const VER="${ver}";
+const CACHE="ketentuan-pvml-"+VER;
+const FILES=["./", "index.html", "manifest.webmanifest", "data/ketentuan.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/mammoth.browser.min.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()));});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("ketentuan-pvml-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener("fetch",e=>{
+  const u=new URL(e.request.url);
+  if(e.request.method!=="GET"||u.origin!==location.origin) return;
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).catch(()=>caches.match("index.html"))));
+});
+`;}
+function dataIpad(){
+  const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  const now=new Date(), p=n=>String(n).padStart(2,"0");
+  const docs=[],map={};
+  DOCS.forEach((d,i)=>{ if(d.int||/^(PDK|SEDK|PADK Internal)$/.test(d.j)) return; map[i]=docs.length;
+    const o={j:d.j,n:d.n,t:d.t||"",ju:d.ju||"",st:d.st||"Berlaku",ket:d.ket||"",k:d.k||[],np:d.np||0};
+    if(d.ind)o.ind=d.ind; if(d.gd)o.gd=d.gd; docs.push(o); });
+  const chunks=[]; CHUNKS.forEach(c=>{const m=map[c[0]]; if(m!==undefined){const x=c.slice(); x[0]=m; chunks.push(x);}});
+  const ver=`${now.getFullYear()}.${p(now.getMonth()+1)}.${p(now.getDate())}-pvml-${p(now.getHours())}${p(now.getMinutes())}${p(now.getSeconds())}`;
+  const out={dibuat:`${now.getDate()} ${BLN[now.getMonth()]} ${now.getFullYear()}`,sumber:BASE.sumber+"; ditambah ketentuan baru dari Google Drive/unggahan",ver,docs,chunks,klas:BASE.klas};
+  return {ver,n:docs.length,js:"window.KB_BASE="+JSON.stringify(out)+";"};
+}
+async function siapkanIpad(){
+  const msg=$("#ipadMsg"); msg.style.color=""; msg.textContent="Menyiapkan…";
+  try{
+    const r=dataIpad(); const sw=swText(r.ver);
+    let tulis=false;
+    if(DIR){ try{ if((await DIR.requestPermission({mode:"readwrite"}))==="granted"){
+      const ip=await DIR.getDirectoryHandle("Versi iPad",{create:true}); const dd=await ip.getDirectoryHandle("data",{create:true});
+      for(const [h,name,txt] of [[dd,"ketentuan.js",r.js],[ip,"sw.js",sw]]){const f=await h.getFileHandle(name,{create:true});const w=await f.createWritable();await w.write(txt);await w.close();}
+      tulis=true; } }catch(e){ tulis=false; } }
+    if(!tulis){ for(const [name,txt] of [["ketentuan.js",r.js],["sw.js",sw]]){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download=name;document.body.appendChild(a);a.click();a.remove();await new Promise(z=>setTimeout(z,600));} }
+    msg.style.color="var(--green)";
+    msg.textContent=(tulis?"Tersimpan di subfolder Versi iPad":"Diunduh ke folder Downloads")+` · ${r.n} ketentuan publik · versi ${r.ver}. Lanjutkan unggah ke GitHub (langkah di bawah).`;
+  }catch(e){ msg.style.color="var(--red)"; msg.textContent="Gagal: "+e.message; }
+}
+/* ---------- pembaruan dari Google Drive ---------- */
 function pendingUpd(){const U=window.KB_UPDATE;if(!U||!U.items)return[];const ids=new Set(BASE.docs.map(d=>d.sk));return U.items.filter(it=>!ids.has(it.sk)&&!UPL.some(u=>u.id==="s_"+it.sk));}
-function renderUpdList(){ const st0=document.getElementById("updStatus"); if(st0) st0.textContent="Data bawaan: "+(BASE.dibuat||"")+" · "+BASE.docs.length+" ketentuan."; return;
+function renderUpdList(){
   const U=window.KB_UPDATE, el=$("#updList"), st=$("#updStatus"); if(!el) return;
   const got=UPL.filter(u=>u.src==="sikepo"), pend=pendingUpd();
   st.innerHTML=`Data bawaan: ${esc(BASE.dibuat||"")} · Update terakhir: <b>${U&&U.diperbarui?esc(U.diperbarui):"belum pernah"}</b>`+(pend.length?` · <span style="color:var(--red)">${pend.length} ketentuan baru menunggu diproses</span>`:"");
-  el.innerHTML=got.length?`<div class="small"><b>Ketentuan baru dari SIKEPO (${got.length})</b></div><table class="small"><tr><th>Ketentuan</th><th>Tanggal</th><th>Mencabut / mengubah</th></tr>`+got.map(u=>`<tr><td><b>${esc(u.j+" "+u.n)}</b> – ${esc(u.ju)}</td><td>${esc(u.t)}</td><td>${esc([(u.cabut||[]).join(", "),(u.ubah||[]).join(", ")].filter(Boolean).join(" · ")||"-")}</td></tr>`).join("")+"</table>":"";
+  el.innerHTML=got.length?`<div class="small"><b>Ketentuan baru dari Google Drive (${got.length})</b></div><table class="small"><tr><th>Ketentuan</th><th>Tanggal</th><th>Mencabut / mengubah</th></tr>`+got.map(u=>`<tr><td><b>${esc(u.j+" "+u.n)}</b> – ${esc(u.ju)}</td><td>${esc(u.t)}</td><td>${esc([(u.cabut||[]).join(", "),(u.ubah||[]).join(", ")].filter(Boolean).join(" · ")||"-")}</td></tr>`).join("")+"</table>":"";
 }
 async function processUpdates(interactive){
   const pend=pendingUpd(); const n=$("#fsNotice"); if(!pend.length){ if(interactive){n.style.display="block";n.innerHTML="Tidak ada ketentuan baru yang perlu diproses.";} return; }
   const ok=async()=>DIR&&(await DIR.queryPermission({mode:"readwrite"}))==="granted";
   if(!(await ok())&&interactive){ try{ if(!DIR) await connectFolder(); else await DIR.requestPermission({mode:"readwrite"}); }catch(e){} }
-  if(!(await ok())){ n.style.display="block"; n.innerHTML=`Ada <b>${pend.length}</b> ketentuan baru dari SIKEPO. <button class="btn sm pri" id="btnUpdNow">Proses sekarang</button> <span class="small">(pilih folder aplikasi bila diminta)</span>`; $("#btnUpdNow").onclick=()=>processUpdates(true); return; }
+  if(!(await ok())){ n.style.display="block"; n.innerHTML=`Ada <b>${pend.length}</b> ketentuan baru dari Google Drive. <button class="btn sm pri" id="btnUpdNow">Proses sekarang</button> <span class="small">(pilih folder aplikasi bila diminta)</span>`; $("#btnUpdNow").onclick=()=>processUpdates(true); return; }
   let pd; try{ pd=await DIR.getDirectoryHandle("pdf"); }catch(e){ n.style.display="block"; n.innerHTML=`Folder yang terhubung ("${esc(DIR.name)}") bukan folder aplikasi. Hubungkan ulang ke folder aplikasi di menu Pembaruan &amp; Data.`; return; }
   n.style.display="block"; let done=0, fail=[];
   for(const it of pend){
     n.innerHTML=`Membaca ketentuan baru ${done+1} dari ${pend.length}: ${esc(it.j+" "+it.n)}…`;
     try{ const fname=String(it.pdf||"").split("/").pop(); const f=await (await pd.getFileHandle(fname)).getFile();
       const {pages}=await extractText(f); const chunks=chunkPages(pages);
-      const u={id:"s_"+it.sk,src:"sikepo",added:Date.now(),j:it.j,n:it.n,t:it.t,ju:it.ju,st:"Berlaku",cabut:it.cabut||[],ubah:it.ubah||[],k:[],np:pages.length,chunks,fileName:fname,fileType:"application/pdf",pdf:it.pdf,file:new ArrayBuffer(0)};
+      const info=infoDariTeks(pages,it.n); const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+      const u={id:"s_"+it.sk,src:"sikepo",added:Date.now(),j:it.j,n:it.n,t:it.t||info.t||"-",ju:it.ju||info.ju||fname.replace(/\.pdf$/i,""),st:"Berlaku",cabut:uni(it.cabut,info.cabut),sebagian:info.sebagian,ubah:uni(it.ubah,info.ubah),k:[],np:pages.length,chunks,fileName:fname,fileType:"application/pdf",pdf:it.pdf,gd:it.gd||null,file:new ArrayBuffer(0)};
       await DB.put(u); UPL.push(u); done++; }
     catch(e){ fail.push(it.j+" "+it.n); }
   }
   setProg(null); rebuild();
-  n.innerHTML=`${done} ketentuan baru dari SIKEPO sudah masuk ke pencarian.`+(fail.length?` Gagal dibaca: ${esc(fail.join(", "))}.`:"")+` <button class="btn sm" onclick="this.parentElement.style.display='none'">Tutup</button>`;
+  n.innerHTML=`${done} ketentuan baru dari Google Drive sudah masuk ke pencarian.`+(fail.length?` Gagal dibaca: ${esc(fail.join(", "))}.`:"")+` <button class="btn sm" onclick="this.parentElement.style.display='none'">Tutup</button>`;
 }
 /* ---------- export / import ---------- */
 function b64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s);}
@@ -640,7 +741,7 @@ async function swInit(){
     const reg=await navigator.serviceWorker.register("sw.js");
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(window.__swReload) return; window.__swReload=1; location.reload(); });
     const ready=await navigator.serviceWorker.ready;
-    if(st) st.innerHTML=`Versi aplikasi: <b>${esc(window.APP_VER||"-")}</b> · Data: <b>${esc(BASE.dibuat||"")}</b> · Mode offline: <b style="color:var(--green)">aktif</b>`+(standalone?"":` · <span class="muted">Belum dipasang ke Layar Utama (Safari: Bagikan → Tambahkan ke Layar Utama)</span>`);
+    if(st) st.innerHTML=`Versi aplikasi: <b>${esc(BASE.ver||window.APP_VER||"-")}</b> · Data: <b>${esc(BASE.dibuat||"")}</b> · Mode offline: <b style="color:var(--green)">aktif</b>`+(standalone?"":` · <span class="muted">Belum dipasang ke Layar Utama (Safari: Bagikan → Tambahkan ke Layar Utama)</span>`);
     $("#btnCekUpd").onclick=async()=>{ $("#cekMsg").textContent="Memeriksa…"; try{ await reg.update(); setTimeout(()=>{ $("#cekMsg").textContent=reg.installing||reg.waiting?"Versi baru sedang dipasang, aplikasi akan dimuat ulang.":"Sudah versi terbaru."; },1500);}catch(e){ $("#cekMsg").textContent="Tidak bisa memeriksa (offline?)."; } };
     if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
   }catch(e){ if(st) st.textContent="Mode offline belum aktif: "+e.message; }
@@ -685,6 +786,7 @@ $("#contoh").innerHTML="Contoh: "+['status pengawasan intensif','ekuitas minimum
   rebuild(); folderStatus();
   $("#aboutData").innerHTML=`Sumber: ${esc(BASE.sumber||"")} · diambil ${esc(BASE.dibuat||"")}. ${BASE.docs.length} ketentuan bawaan (termasuk yang sudah dicabut, ditandai merah). Status ditelaah dari catatan database DPUV dan dari isi ketentuan pencabutnya (ketentuan penutup), termasuk pencabutan sebagian dan masa berlaku yang sudah berakhir; tetap cek ketentuan terbaru. Tombol "PDF" membuka dokumen asli di Google Drive DPUV (butuh internet). Ketentuan internal OJK tidak dimuat di versi ini.`;
   swInit();
+  initAutoIsi();
 
 })();
 </script>
