@@ -279,7 +279,7 @@ input[type=text],select{font-size:16px}
 
 <footer><span>Sumber data: Database Repositori Peraturan DPUV</span><span>Untuk keperluan internal · rujuk dokumen resmi</span></footer>
 <script src="data/ketentuan.js"></script>
-<script>window.KB_UPDATE=null;window.APP_VER="2026.12.12-pvml-922136";</script>
+<script>window.KB_UPDATE=null;window.APP_VER="2026.12.12-pvml-7e27da";</script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
 <script src="lib/mammoth.browser.min.js"></script>
@@ -683,7 +683,7 @@ $("#contoh").innerHTML="Contoh: "+['status pengawasan intensif','ekuitas minimum
 (async()=>{
   try{ await DB.open(); UPL=await DB.all(); DIR=null; }catch(e){ console.warn("IndexedDB",e); }
   rebuild(); folderStatus();
-  $("#aboutData").innerHTML=`Sumber: ${esc(BASE.sumber||"")} · diambil ${esc(BASE.dibuat||"")}. ${BASE.docs.length} ketentuan bawaan (termasuk yang sudah dicabut, ditandai merah). Status mengikuti catatan di database DPUV; tetap cek ketentuan terbaru. Tombol "PDF" membuka dokumen asli di Google Drive DPUV (butuh internet). Ketentuan internal OJK tidak dimuat di versi ini.`;
+  $("#aboutData").innerHTML=`Sumber: ${esc(BASE.sumber||"")} · diambil ${esc(BASE.dibuat||"")}. ${BASE.docs.length} ketentuan bawaan (termasuk yang sudah dicabut, ditandai merah). Status ditelaah dari catatan database DPUV dan dari isi ketentuan pencabutnya (ketentuan penutup), termasuk pencabutan sebagian dan masa berlaku yang sudah berakhir; tetap cek ketentuan terbaru. Tombol "PDF" membuka dokumen asli di Google Drive DPUV (butuh internet). Ketentuan internal OJK tidak dimuat di versi ini.`;
   swInit();
 
 })();
