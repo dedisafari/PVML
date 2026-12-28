@@ -336,7 +336,8 @@ footer{color:#1b1d21;font-weight:600;text-shadow:0 0 3px rgba(255,255,255,.85),0
 
 <footer><span>Sumber data: Repositori Peraturan dan JDIH OJK</span><span class="ftag">Your gateway to supervisory regulations</span><span>Untuk keperluan internal · rujuk dokumen resmi</span></footer>
 <script src="data/ketentuan.js"></script>
-<script>window.KB_UPDATE=null;window.APP_VER="2026.12.25-pvml-kaki1";</script>
+<script src="data/tambahan.js"></script>
+<script>window.KB_UPDATE=null;window.APP_VER="2026.12.28-pvml-tambah1";</script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
 <script src="lib/mammoth.browser.min.js"></script>
@@ -495,11 +496,12 @@ function renderHits(page){
     </div></div>`;}).join("")+
    (hits.length>PER?`<div class="pager">${page>0?`<button class="btn sm" data-pg="${page-1}">‹ Sebelumnya</button>`:""}${(page+1)*PER<hits.length?`<button class="btn sm" data-pg="${page+1}">Berikutnya ›</button>`:""}</div>`:"");
 }
-function pdfHref(d){if(d.gd)return "https://drive.google.com/file/d/"+encodeURIComponent(d.gd)+"/view"; if(d.sk&&String(d.sk).startsWith("jdih-"))return "https://jdih.ojk.go.id/Web/ViewPeraturan/Detail/"+encodeURIComponent(String(d.sk).slice(5))+"/All/"; return null;}
+function pdfHref(d){if(d.url)return d.url; if(d.gd)return "https://drive.google.com/file/d/"+encodeURIComponent(d.gd)+"/view"; if(d.sk&&String(d.sk).startsWith("jdih-"))return "https://jdih.ojk.go.id/Web/ViewPeraturan/Detail/"+encodeURIComponent(String(d.sk).slice(5))+"/All/"; return null;}
 function pdfBtn(d,pg){
+  if(d.url) return `<a class="btn sm" href="${esc(d.url)}" target="_blank" rel="noopener">Dokumen di situs OJK</a>`;
   if(!d.gd&&d.sk&&String(d.sk).startsWith("jdih-")) return `<a class="btn sm" href="${pdfHref(d)}" target="_blank" rel="noopener">Dokumen di JDIH OJK</a>`;
   if(pdfHref(d)) return `<a class="btn sm" href="${pdfHref(d)}#page=${pg}" target="_blank" rel="noopener">PDF (Drive)</a>`;
-  if(d.src==="sikepo") return "";
+  if(d.src==="sikepo"||d.src==="base") return "";
   return `<button class="btn sm" data-uplpdf="${d.uid}" data-pg="${pg}">Buka file asli</button>`;
 }
 
