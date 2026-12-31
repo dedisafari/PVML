@@ -1,4 +1,4 @@
-const VER="2026.12.31-pvml-223811";
+const VER="2026.12.31-pvml-225649";
 const DASAR="2026.12.24-pvml-233805"; /* data dasar yang besar: cukup diunduh sekali */
 const CACHE="ketentuan-pvml-"+VER, CDASAR="ketentuan-pvml-dasar-"+DASAR, BESAR="data/ketentuan.js";
 const FILES=["./", "index.html", "manifest.webmanifest", "data/tambahan.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/mammoth.browser.min.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "img/kantor_ojk_jateng.jpg"];
